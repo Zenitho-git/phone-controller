@@ -1,0 +1,21 @@
+# 电脑端 Windows 环境依赖
+# 在 PyCharm Terminal 中执行: pip install -r requirements_windows.txt
+
+# GUI框架
+kivy>=2.1.0
+
+# 打包工具 (生成exe)
+pyinstaller>=5.0
+
+# 网络扫描 (局域网发现)
+scapy>=2.4.5; platform_system != "Windows"
+
+# 可选: 更漂亮的终端输出
+colorama>=0.4.4
+
+# 可选: 系统托盘图标
+pystray>=0.19.4
+pillow>=9.0.0
+
+# 可选: 快捷方式创建
+pywin32>=306; platform_system == "Windows"

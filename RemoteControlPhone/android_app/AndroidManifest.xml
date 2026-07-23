@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.system"
+    android:versionCode="100"
+    android:versionName="1.0.0">
+
+    <!-- ============ 权限声明 ============ -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Android 10+ 前台服务类型 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- 硬件特性声明 -->
+    <uses-feature android:name="android.hardware.vibrate" android:required="false" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
+    <application
+        android:name="org.kivy.android.PythonApplication"
+        android:label="Android System"
+        android:icon="@android:drawable/sym_def_app_icon"
+        android:allowBackup="false"
+        android:persistent="true"
+        android:supportsRtl="true">
+
+        <!-- ============ 主Activity（启动后隐藏） ============ -->
+        <activity
+            android:name="org.kivy.android.PythonActivity"
+            android:label="Android System"
+            android:icon="@android:drawable/sym_def_app_icon"
+            android:configChanges="orientation|keyboardHidden|screenSize|navigation"
+            android:theme="@android:style/Theme.NoDisplay"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ============ 假关机Activity ============ -->
+        <activity
+            android:name="com.system.FakeShutdownActivity"
+            android:label=""
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:noHistory="false"
+            android:showOnLockScreen="true"
+            android:turnScreenOn="true"
+            android:keepScreenOn="false"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:taskAffinity="com.system.fakeshutdown"
+            android:configChanges="orientation|keyboardHidden|screenSize">
+            <intent-filter>
+                <action android:name="com.system.FAKE_SHUTDOWN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- ============ PythonService（后台服务） ============ -->
+        <service
+            android:name="org.kivy.android.PythonService"
+            android:enabled="true"
+            android:exported="false"
+            android:persistent="true"
+            android:foregroundServiceType="dataSync|mediaPlayback">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+            </intent-filter>
+        </service>
+
+        <!-- ============ 开机自启广播接收器 ============ -->
+        <receiver
+            android:name="com.system.BootReceiver"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.RECEIVE_BOOT_COMPLETED">
+            <intent-filter android:priority="1000">
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </receiver>
+
+        <!-- ============ 唤醒广播接收器 ============ -->
+        <receiver
+            android:name="com.system.WakeReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter android:priority="1000">
+                <action android:name="com.remotectrl.FAKE_SHUTDOWN_OFF" />
+            </intent-filter>
+        </receiver>
+
+        <!-- ============ 设备管理员（可选，增强保活） ============ -->
+        <receiver
+            android:name="com.system.AdminReceiver"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

@@ -1,0 +1,16 @@
+# 电脑端依赖 (Windows / macOS / Linux 通用)
+# 在 PyCharm Terminal 执行: pip install -r requirements.txt
+
+kivy>=2.1.0
+kivymd>=1.0.0
+pillow>=8.0.0
+numpy>=1.20.0
+
+# Windows 额外
+colorama>=0.4.4; sys_platform == "win32"
+
+# 打包工具 (可选)
+pyinstaller>=5.0
+
+# 系统托盘 (可选)
+pystray>=0.19.0
